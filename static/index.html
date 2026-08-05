@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Churn Predictor Dashboard</title>
+    <!-- Use cache busting query parameters -->
+    <link rel="stylesheet" href="static/style.css?v=100">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Customer Risk Predictor</h1>
+            <p>Input customer details below to run inference against the Random Forest model.</p>
+        </header>
+
+        <div class="dashboard-grid">
+            <!-- Left: Form -->
+            <div class="card form-card">
+                <h2>Customer Profile</h2>
+                <form id="prediction-form">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tenure (Months)</label>
+                            <input type="number" name="tenure" value="12" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Monthly Charges ($)</label>
+                            <input type="number" name="MonthlyCharges" value="50.0" step="0.1" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Total Charges ($)</label>
+                            <input type="number" name="TotalCharges" value="600.0" step="0.1" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Contract Type</label>
+                            <select name="Contract">
+                                <option value="Month-to-month">Month-to-month</option>
+                                <option value="One year">One year</option>
+                                <option value="Two year">Two year</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Internet Service</label>
+                            <select name="InternetService">
+                                <option value="Fiber optic">Fiber optic</option>
+                                <option value="DSL">DSL</option>
+                                <option value="No">No Internet</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Payment Method</label>
+                            <select name="PaymentMethod">
+                                <option value="Electronic check">Electronic check</option>
+                                <option value="Mailed check">Mailed check</option>
+                                <option value="Bank transfer (automatic)">Bank transfer (automatic)</option>
+                                <option value="Credit card (automatic)">Credit card (automatic)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Hidden defaults to make the API work without massive forms -->
+                    <input type="hidden" name="gender" value="Male">
+                    <input type="hidden" name="SeniorCitizen" value="0">
+                    <input type="hidden" name="Partner" value="No">
+                    <input type="hidden" name="Dependents" value="No">
+                    <input type="hidden" name="PhoneService" value="Yes">
+                    <input type="hidden" name="MultipleLines" value="No">
+                    <input type="hidden" name="OnlineSecurity" value="No">
+                    <input type="hidden" name="OnlineBackup" value="No">
+                    <input type="hidden" name="DeviceProtection" value="No">
+                    <input type="hidden" name="TechSupport" value="No">
+                    <input type="hidden" name="StreamingTV" value="No">
+                    <input type="hidden" name="StreamingMovies" value="No">
+                    <input type="hidden" name="PaperlessBilling" value="Yes">
+
+                    <button type="submit" class="btn">Predict Risk</button>
+                </form>
+            </div>
+
+            <!-- Right: Results -->
+            <div class="card result-card">
+                <h2>Analysis Result</h2>
+                <div class="result-display">
+                    <div id="prob-circle" class="circle">
+                        <span id="prob-text">--%</span>
+                    </div>
+                    <h3 id="risk-status">Awaiting Input...</h3>
+                    <p id="risk-msg">Click predict to see results.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="static/script.js?v=100"></script>
+</body>
+</html>
