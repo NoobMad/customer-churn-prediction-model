@@ -190,4 +190,4 @@ This project is for educational and portfolio purposes.
 
 **Maadhurya**
 
-*Built as part of a machine learning portfolio project (Sept 2025 – Dec 2025)*
+
